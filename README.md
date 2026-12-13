@@ -1,3 +1,6 @@
+# Computer-Graphics-semester-project
+Level 200 1st semester project
+
 # Bézier Curve and Surface Editor
 
 An interactive C++ graphics application for exploring cubic Bézier curves and bicubic Bézier surfaces. The project uses legacy OpenGL compatibility features because the curve editor will include the required `glMap1f` evaluator.
