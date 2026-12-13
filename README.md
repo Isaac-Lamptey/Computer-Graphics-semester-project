@@ -26,7 +26,9 @@ src/
 
 ## Dependencies
 
-Install a C++17 compiler, CMake 3.16 or newer, OpenGL development libraries, and FreeGLUT development files. On MSYS2 UCRT64 these are commonly provided by `mingw-w64-ucrt-x86_64-gcc`, `mingw-w64-ucrt-x86_64-cmake`, and `mingw-w64-ucrt-x86_64-freeglut`.
+Required: a C++17 compiler, OpenGL/GLU development libraries, and FreeGLUT development files. On MSYS2 UCRT64, install `mingw-w64-ucrt-x86_64-gcc` and `mingw-w64-ucrt-x86_64-freeglut`.
+
+Optional: CMake 3.16 or newer and Ninja if you prefer the CMake build. On MSYS2 UCRT64 these are provided by `mingw-w64-ucrt-x86_64-cmake` (which installs Ninja as a dependency).
 
 ## Build and run
 
@@ -37,21 +39,22 @@ g++ -std=c++17 -Wall -Wextra -pedantic -Isrc main.cpp src/curve_editor.cpp src/s
 ./main.exe
 ```
 
-Or use CMake (3.16 or newer):
+In PowerShell, launch it with `.\main.exe`.
+
+Alternatively, use the optional CMake build (3.16 or newer):
 
 ```sh
-cmake -S . -B build
+cmake -S . -B build -G Ninja
 cmake --build build
-./build/bezier_editor
 ```
 
-On Windows, run `build/bezier_editor.exe` for the CMake build.
+On Windows PowerShell, run `.\build\bezier_editor.exe` for the CMake build.
 
 ## Application controls
 
 **Curve workspace (C):** drag points with the left mouse button; **R** resets them; **1** selects de Casteljau; **2** selects `glMap1f`.
 
-**Surface workspace (S):** drag any of the 16 points; **W** selects wireframe; **F** selects shaded rendering; arrow keys rotate the camera; **+/-** zoom; **R** resets the patch. Close the window to exit.
+**Surface workspace (S):** drag any of the 16 points; **W** selects wireframe; **F** selects shaded rendering; arrow keys rotate the camera; **+/-** zoom; **R** resets the patch, camera, and render mode. Close the window to exit.
 
 ## Major algorithms
 

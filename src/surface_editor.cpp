@@ -43,9 +43,12 @@ ControlGrid makeInitialControlGrid() {
 const ControlGrid kInitialControlGrid = makeInitialControlGrid();
 ControlGrid gControlPoints = kInitialControlGrid;
 RenderMode gRenderMode = RenderMode::Shaded;
-float gRotationX = 54.0F;
-float gRotationZ = -18.0F;
-float gZoom = 0.72F;
+constexpr float kDefaultRotationX = 54.0F;
+constexpr float kDefaultRotationZ = -18.0F;
+constexpr float kDefaultZoom = 0.55F;
+float gRotationX = kDefaultRotationX;
+float gRotationZ = kDefaultRotationZ;
+float gZoom = kDefaultZoom;
 int gDraggedU = -1;
 int gDraggedV = -1;
 GLdouble gModelview[16]{};
@@ -306,6 +309,10 @@ bool handleKey(unsigned char key) {
         case 'r':
         case 'R':
             gControlPoints = kInitialControlGrid;
+            gRotationX = kDefaultRotationX;
+            gRotationZ = kDefaultRotationZ;
+            gZoom = kDefaultZoom;
+            gRenderMode = RenderMode::Shaded;
             gDraggedU = -1;
             gDraggedV = -1;
             return true;

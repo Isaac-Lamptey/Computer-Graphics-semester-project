@@ -1,0 +1,5 @@
+# Generated Windows executables
+*.exe
+
+# CMake and Ninja build output
+/build/
